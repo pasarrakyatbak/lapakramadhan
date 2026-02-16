@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Lapak Ramadhan - Modern Blue</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="antialiased pb-10">
+
+    <nav class="sticky top-0 z-40 glass border-b border-blue-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="brand-box bg-blue-600 p-2.5 rounded-2xl text-white shadow-lg shadow-blue-200">
+                        <i data-lucide="layout-grid" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-extrabold text-slate-800 leading-none tracking-tight">RAMADHAN<span
+                                class="text-blue-600">HUB</span></h1>
+                        <p id="api_status"
+                            class="status-label text-[10px] font-bold text-amber-500 uppercase tracking-widest mt-1">
+                            menghubungkan_server...</p>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex flex-1 max-w-md mx-10">
+                    <div class="relative w-full">
+                        <i data-lucide="search"
+                            class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4"></i>
+                        <input type="text" id="searchInput" placeholder="Cari nama pelapak atau nomor lapak..."
+                            class="search-input w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-100 focus:bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 rounded-2xl transition-all outline-none text-sm">
+                    </div>
+                </div>
+
+                <div class="text-right hidden sm:block">
+                    <p class="text-[10px] font-bold text-blue-500 uppercase tracking-widest mb-1" id="live_date">MEMUAT
+                        TANGGAL...</p>
+                    <p class="text-sm font-extrabold text-slate-700">Semarang, ID</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="px-4 pb-4 md:hidden">
+            <div class="relative">
+                <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4"></i>
+                <input type="text" id="searchInputMobile" placeholder="Cari pelapak..."
+                    class="search-input w-full pl-11 pr-4 py-3 bg-white border border-blue-100 rounded-2xl outline-none focus:ring-4 focus:ring-blue-500/10 text-sm">
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div id="stats_grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+            <div class="h-28 bg-white rounded-[2rem] border border-slate-100 animate-pulse"></div>
+            <div class="h-28 bg-white rounded-[2rem] border border-slate-100 animate-pulse"></div>
+            <div class="h-28 bg-white rounded-[2rem] border border-slate-100 animate-pulse hidden lg:block"></div>
+            <div class="h-28 bg-white rounded-[2rem] border border-slate-100 animate-pulse hidden lg:block"></div>
+        </div>
+
+        <div id="lapak_grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div class="col-span-full flex flex-col items-center justify-center py-20">
+                <div class="loader"></div>
+                <p class="text-slate-400 mt-4 font-bold text-xs tracking-widest uppercase">Sinkronisasi Data...</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal_detail"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
+        <div id="modal_content_wrapper"
+            class="bg-white w-full max-w-md rounded-[3rem] shadow-2xl overflow-hidden scale-90 opacity-0">
+            <div class="p-8 border-b border-slate-50 flex justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <div class="bg-blue-600 p-3 rounded-2xl text-white">
+                        <i data-lucide="user" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 id="modal_nama" class="font-black text-slate-800 text-xl leading-tight">Nama Pelapak</h2>
+                        <p id="modal_nomor" class="text-xs font-bold text-blue-500 uppercase tracking-widest">LAPAK #00
+                        </p>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="p-3 hover:bg-slate-100 rounded-full transition-colors">
+                    <i data-lucide="x" class="w-6 h-6 text-slate-400"></i>
+                </button>
+            </div>
+
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Riwayat Absensi</h3>
+                    <span id="modal_total_hadir"
+                        class="bg-emerald-50 text-emerald-600 text-[10px] font-black px-3 py-1 rounded-full uppercase">0
+                        HADIR</span>
+                </div>
+
+                <div id="modal_history_list" class="space-y-3 max-h-64 overflow-y-auto pr-2 custom-scroll">
+                </div>
+            </div>
+
+            <div class="p-8 pt-0">
+                <button onclick="closeModal()"
+                    class="w-full py-4 bg-blue-600 text-white font-extrabold rounded-[1.5rem] shadow-xl shadow-blue-200 hover:bg-blue-700 active:scale-95 transition-all">
+                    Selesai & Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

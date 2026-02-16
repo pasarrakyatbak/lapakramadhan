@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Lapak Ramadhan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased">
+
+    <nav class="sticky top-0 z-40 glass border-b border-blue-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-600 p-2.5 rounded-2xl text-white shadow-lg shadow-blue-200">
+                        <i data-lucide="waves" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-800 leading-none">Ramadhan<span class="text-blue-600">Blue</span></h1>
+                        <p id="api_status" class="text-[10px] font-bold text-blue-400 uppercase tracking-widest mt-1">sinkronisasi...</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex flex-1 max-w-md mx-8">
+                    <div class="relative w-full">
+                        <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-blue-300 w-4 h-4"></i>
+                        <input type="text" id="searchInput" placeholder="Cari nama atau nomor lapak..." 
+                               class="w-full pl-10 pr-4 py-2.5 bg-blue-50/50 border border-transparent focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 rounded-2xl transition-all outline-none text-sm">
+                    </div>
+                </div>
+                <div class="text-right hidden sm:block">
+                    <p class="text-[10px] font-bold text-blue-400 uppercase tracking-tighter" id="live_date">MEMUAT...</p>
+                    <p class="text-sm font-bold text-slate-700">Pusat Data Lapak</p>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div id="stats_grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+            </div>
+
+        <div id="lapak_grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            </div>
+    </main>
+
+    <div id="modal_detail" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm transition-all">
+        <div class="bg-white w-full max-w-md rounded-[2.5rem] shadow-2xl overflow-hidden transform transition-all scale-95 opacity-0 duration-300" id="modal_content_wrapper">
+            <div class="p-6 border-b border-slate-50 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-50 text-blue-600 p-2 rounded-xl">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 id="modal_nama" class="font-black text-slate-800 leading-tight">Nama Pelapak</h2>
+                        <p id="modal_nomor" class="text-[10px] font-bold text-blue-400 uppercase tracking-widest">LAPAK #00</p>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="p-2 hover:bg-slate-100 rounded-full transition-colors">
+                    <i data-lucide="x" class="w-5 h-5 text-slate-400"></i>
+                </button>
+            </div>
+            
+            <div class="p-6">
+                <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Riwayat Kehadiran</h3>
+                <div id="modal_history_list" class="space-y-3 max-h-60 overflow-y-auto pr-2">
+                    </div>
+            </div>
+            
+            <div class="p-6 bg-blue-50/50 flex justify-center">
+                <button onclick="closeModal()" class="w-full py-3 bg-blue-600 text-white font-bold rounded-2xl shadow-lg shadow-blue-200 hover:bg-blue-700 transition-all">Tutup Detail</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

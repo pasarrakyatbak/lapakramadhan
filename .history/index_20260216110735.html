@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramadhan Hub - Fresh Light Blue</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="antialiased">
+
+    <header class="header-light sticky top-0 z-40 border-b border-blue-100">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-blue-600 rounded-2xl shadow-lg shadow-blue-200">
+                    <i data-lucide="layout-grid" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black text-blue-900 tracking-tight">RAMADHAN<span
+                            class="text-blue-500">HUB</span></h1>
+                    <p id="api_status" class="text-[9px] font-bold text-emerald-500 uppercase tracking-[0.2em]">
+                        koneksi_aktif</p>
+                </div>
+            </div>
+
+            <div class="hidden md:flex flex-1 max-w-md mx-10">
+                <div class="relative w-full group">
+                    <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-blue-300 w-4 h-4"></i>
+                    <input type="text" id="searchInput" placeholder="Cari pelapak..."
+                        class="search-light w-full pl-12 pr-4 py-2.5 outline-none text-sm transition-all border border-blue-50 rounded-2xl bg-blue-50/50 focus:bg-white focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+                </div>
+            </div>
+
+            <div class="hidden sm:block text-right">
+                <p class="text-[10px] font-black text-blue-400 uppercase tracking-widest" id="live_date">MEMUAT...</p>
+                <p class="text-xs font-bold text-blue-900">Monitoring Sistem</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+        <div id="stats_grid" class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        </div>
+
+        <div class="flex items-center gap-4 mb-8">
+            <h2 class="text-xs font-black text-blue-400 uppercase tracking-[0.3em] whitespace-nowrap">Daftar Kehadiran
+            </h2>
+            <div class="h-px w-full bg-blue-100"></div>
+        </div>
+
+        <div id="lapak_grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <div class="col-span-full py-20 text-center">
+                <div class="loader-blue"></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal_detail" class="modal-backdrop hidden">
+        <div id="modal_content" class="modal-card scale-95 opacity-0">
+            <div class="p-8 border-b border-blue-50 flex justify-between items-start">
+                <div class="flex gap-4">
+                    <div class="p-4 bg-blue-50 rounded-2xl text-blue-600 border border-blue-100">
+                        <i data-lucide="user" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h2 id="modal_nama" class="text-2xl font-black text-blue-900 leading-tight">Nama Pelapak</h2>
+                        <span id="modal_nomor"
+                            class="text-[10px] font-black text-blue-500 bg-blue-50 px-2 py-1 rounded-md border border-blue-100 uppercase">#00</span>
+                    </div>
+                </div>
+                <button onclick="closeModal()"
+                    class="p-2 hover:bg-red-50 text-slate-400 hover:text-red-500 rounded-full transition-all">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <div class="px-8 py-6">
+                <div class="flex justify-between items-center mb-6">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Riwayat Absensi</p>
+                    <div id="modal_total_hadir"
+                        class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full uppercase">0
+                        Sesi</div>
+                </div>
+                <div id="modal_history_list" class="space-y-3 max-h-64 overflow-y-auto pr-2 custom-scroll"></div>
+            </div>
+
+            <div class="p-8 pt-0">
+                <button onclick="closeModal()" class="btn-primary">Kembali</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

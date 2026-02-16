@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+    background-attachment: fixed;
+}
+
+.header-nav {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+}
+
+.icon-gradient {
+    background: linear-gradient(to bottom right, #3b82f6, #10b981);
+}
+
+.search-bar {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(16, 185, 129, 0.1);
+    border-radius: 15px;
+    color: white;
+}
+
+.search-bar:focus {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.05);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);
+}
+
+/* Card Design */
+.card-ocean {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    padding: 24px;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-ocean:hover {
+    background: rgba(30, 41, 59, 0.7);
+    border-color: #10b981;
+    transform: translateY(-5px) scale(1.02);
+}
+
+.card-ocean::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 60px; height: 60px;
+    background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.15), transparent);
+}
+
+/* Modal */
+.modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(10px);
+    display: flex; items-center;
+     justify-content: center; z-index: 100;
+}
+
+.modal-box {
+    background: #1e293b;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    width: 100%; max-width: 450px;
+    border-radius: 32px;
+    transition: all 0.3s ease;
+}
+
+.btn-action {
+    width: 100%; padding: 14px;
+    background: linear-gradient(to right, #3b82f6, #10b981);
+    color: white; font-weight: 800;
+    border-radius: 16px; transition: 0.3s;
+}
+
+.btn-action:hover { opacity: 0.9; transform: translateY(-2px); }
+
+/* Custom Loader */
+.loader-custom {
+    width: 40px; height: 40px;
+    border: 3px solid rgba(16, 185, 129, 0.1);
+    border-top-color: #10b981;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.custom-scroll::-webkit-scrollbar { width: 4px; }
+.custom-scroll::-webkit-scrollbar-thumb { background: rgba(16, 185, 129, 0.2); border-radius: 10px; }
